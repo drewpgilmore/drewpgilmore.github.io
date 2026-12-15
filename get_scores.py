@@ -23,8 +23,8 @@ l = League(LEAGUE_ID, 2026, ESPN_S2, SWID)
 week = l.current_week
 isProjected = True
 
-# week = 13
-# isProjected = False
+#week = 15
+#isProjected = False
 
 def get_score(matchup, home_away, isProjected):
     if home_away == "home":
@@ -39,11 +39,13 @@ def get_score(matchup, home_away, isProjected):
             score = matchup.away_projected
         else:
             score = matchup.away_score
-    name = t.owners[0]["firstName"].title()
+    try:
+        name = t.owners[0]["firstName"].title()
+    except Exception:
+        name = "Bye"
     return (name, score)
 
 scores = []
-
 
 for matchup in l.box_scores(week):
     scores.append(get_score(matchup, "home", isProjected))
