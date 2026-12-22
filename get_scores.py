@@ -23,8 +23,8 @@ l = League(LEAGUE_ID, 2026, ESPN_S2, SWID)
 week = l.current_week
 isProjected = True
 
-#week = 15
-#isProjected = False
+week = 16
+isProjected = True
 
 def get_score(matchup, home_away, isProjected):
     if home_away == "home":
@@ -59,7 +59,3 @@ data["Division"] = data.index.map(DIV)
 data["Score"] = data["Points"].rank().astype(int)
 data.to_clipboard()
 print("Done")
-
-
-
-
